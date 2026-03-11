@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# Railway Data Visualization Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+基础的铁路线路可视化与标签编辑平台，基于OSM中的铁路数据，可自由对下载数据进行编辑。前端基于 React + Leaflet，后端使用 Python Flask 解析，并且写回编辑内容。
 
-## Available Scripts
+## 目录结构
+- backend/ 后端服务（Flask）
+- backend/data/osm/ 后端读取与写回的 OSM 文件目录
+- backend/DownloadOsm.py OSM 省份数据下载脚本
+- src/ 前端代码
+- public/ 前端静态资源
 
-In the project directory, you can run:
+## 环境依赖
+- Node.js 18+（前端）
+- Python 3.10+（后端）
 
-### `npm start`
+## 后端启动
+1. 进入后端目录：
+   - d:\PJ\railway_platform\backend
+2. 创建虚拟环境并安装依赖：
+   - python -m venv .venv
+   - .venv\Scripts\pip install -r requirements.txt
+3. 启动服务：
+   - .venv\Scripts\python app.py
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+默认后端地址为 http://localhost:4000
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 前端启动
+1. 进入前端目录：
+   - d:\PJ\railway_platform
+2. 安装依赖并启动：
+   - npm install
+   - npm start
 
-### `npm test`
+如需修改后端地址，请在前端设置环境变量 REACT_APP_API_BASE。
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## OSM 文件放置位置
+后端只读取并写回：
+```
+backend/data/osm
+```
+请将所有 .osm 文件放入该目录。
 
-### `npm run build`
+## 下载 OSM 数据
+脚本位置：
+```
+backend/DownloadOsm.py
+```
+默认会下载到 backend/data/osm。
+运行方式（手动执行）：
+- .venv\Scripts\python DownloadOsm.py
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## GitHub 上传必需文件建议
+建议上传以下内容：
+- backend/（后端代码与依赖文件）
+- src/、public/（前端代码与静态资源）
+- package.json、package-lock.json（如存在）
+- requirements.txt
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+不建议上传大体积 OSM 数据，可只上传样例文件。
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 上传到 GitHub 的步骤
+1. 在项目根目录初始化仓库：
+   - git init
+2. 添加文件并提交：
+   - git add .
+   - git commit -m "init railway_platform"
+3. 关联远程仓库并推送：
+   - git remote add origin <你的仓库地址>
+   - git push -u origin main
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
