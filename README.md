@@ -48,23 +48,3 @@ backend/DownloadOsm.py
 默认会下载到 backend/data/osm。
 运行方式（手动执行）：
 - .venv\Scripts\python DownloadOsm.py
-
-## GitHub 上传必需文件建议
-建议上传以下内容：
-- backend/（后端代码与依赖文件）
-- src/、public/（前端代码与静态资源）
-- package.json、package-lock.json（如存在）
-- requirements.txt
-
-不建议上传大体积 OSM 数据，可只上传样例文件。
-
-## 上传到 GitHub 的步骤
-1. 在项目根目录初始化仓库：
-   - git init
-2. 添加文件并提交：
-   - git add .
-   - git commit -m "init railway_platform"
-3. 关联远程仓库并推送：
-   - git remote add origin <你的仓库地址>
-   - git push -u origin main
-
